@@ -139,6 +139,7 @@ Alternatively, start at the crystal, $\begin{pmatrix}1 & 2\psi''\\0&1\end{pmatri
 - [ ] **R10.** Find the steady-state pulse duration at the cavity end and in the crystal.
 - [ ] **R11. Cycle the cavity in time:** iterate the time q-parameter with the same recursion as R5, **recalculating $\ddot\Phi$ at each round trip** from the current pulse duration.
 - [ ] **R12.** Plot pulse duration against round-trip index (implied by analogy with R6).
+- [ ] **R12b.** Run Part II twice, once with the fixed 15 μm waist and once with $w_K$ from Part I (R3), and compare the results.
 
 ---
 
@@ -158,7 +159,7 @@ The slides give no explicit tasks for Part III, only reference material:
 Inferred requirement:
 
 - [ ] **R13.** Couple Parts I and II: at each round trip, use the space waist $w_K$ to compute $\ddot\Phi$ (time) and the pulse duration $\tau$ to compute the Kerr lens $f$ (space). Iterate both together to a joint steady state.
-- [ ] **R14.** Possibly plot the beam waist along the cavity, linear vs nonlinear, like the reference figure. *(To be confirmed.)*
+- [ ] **R14.** Plot $w_B$ and $\tau$ against round-trip index for the coupled simulation.
 
 ---
 
@@ -169,11 +170,13 @@ Inferred requirement:
 - $\psi'' = -2200$ fs² is the single-pass dispersion; the round-trip matrix applies it twice.
 - The reusable ABCD helpers in `matrix_calculator.jl` (`translate`, `refract`) can be extended for this project.
 
-## Open questions
+## Decisions (answered 2026-11-30)
 
-See the questions asked in chat. Answers will be recorded here.
+- **Wavelength:** $\lambda = 800$ nm (Ti:sapphire).
+- **Language:** Julia.
+- **Time cavity waist:** run both the fixed 15 μm and $w_K$ from Part I, and compare (R12b).
+- **Part III:** coupled iteration only. $w_K$ updates $\ddot\Phi$, $\tau$ updates the Kerr $f$; iterate to a joint steady state and plot $w_B$ and $\tau$ against round trip (R13–R14). No waist-along-cavity profile plot.
 
-- [ ] Laser wavelength $\lambda$. It is not stated, but it is needed for $w$ from $q$ and for $\ddot\Phi$.
-- [ ] Implementation language and tooling.
-- [ ] Time cavity beam waist: the fixed 15 μm, or $w_K$ from Part I?
-- [ ] Part III scope, deliverables and due date.
+## Still open
+
+- [ ] Deliverable format (code only, report, slides) and due date.
