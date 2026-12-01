@@ -1,0 +1,51 @@
+Slide-2 check: cold-cavity round-trip matrix vs d = A–C distance (cm)
+  A(d) = -1.52 d² +23.2 d -79
+  B(d) = -144.4 d² +2242 d -7800
+  C(d) = -0.016 d² +0.24 d -0.8
+  D(d) = -1.52 d² +23.2 d -79
+  stability ranges (cm): 5.0000–5.2632, 10.0000–10.2632
+  slide 2: 5 < d < 5.26 and 10 < d < 10.26
+
+════ MAIN (d2 = 5.05, d1 = 5 cm) ════
+R1. Round-trip matrix from B, M(P) = M0 + M1·P + M2·P², P = 1/f (cm⁻¹):
+M0 =
+[      0.6362       147.34 ]
+[    -0.00404       0.6362 ]
+M1 =
+[      -0.081       32.805 ]
+[      0.0002       -0.081 ]
+M2 =
+[           0            0 ]
+[           0            0 ]
+R2. Matrix B → K (A_f B_f C_f D_f):
+[       -0.01         4.05 ]
+[        -0.2          -19 ]
+R3. Cold cavity (1/f = 0): (A+D)/2 = 0.63620, w_B = 697.36 µm, w_K = 16.351 µm
+R4. Kerr lens at w_K, τ = 230 fs, W = 2 nJ: I0 = 1.652e+09 W/cm², f = 2.023 cm
+    hot cavity with this f: (A+D)/2 = 0.59616
+
+════ EXTRA CREDIT (d2 = 5.0, d1 = 5.25 cm) ════
+R1. Round-trip matrix from B, M(P) = M0 + M1·P + M2·P², P = 1/f (cm⁻¹):
+M0 =
+[      -0.895        9.475 ]
+[      -0.021       -0.895 ]
+M1 =
+[      -0.525       -44.75 ]
+[           0       -0.525 ]
+M2 =
+[           0      -13.125 ]
+[           0   1.1102e-16 ]
+R2. Matrix B → K (A_f B_f C_f D_f):
+[           0            5 ]
+[        -0.2          -19 ]
+R3. Cold cavity (1/f = 0): (A+D)/2 = -0.89500, w_B = 232.57 µm, w_K = 54.746 µm
+R4. Kerr lens at w_K, τ = 230 fs, W = 2 nJ: I0 = 1.474e+08 W/cm², f = 254.2 cm
+    hot cavity with this f: (A+D)/2 = -0.89707
+
+R5/R6. Cycling (Kerr lens recomputed from w_K every round trip, τ = 230 fs):
+  MAIN: w_B oscillates 697.4–748.3 µm over 300 round trips; f ranges 1.63–2.12 cm
+  EXTRA CREDIT: w_B stays 229.4–233.6 µm for the first 200 round trips;
+    first exceeds 2× its start at round trip 1355; max 1.09e+05 µm
+
+Figures: /Users/fernandodelgado/Documents/university /fall 2026/laser physics /Laser_physics_project/figures/part1_stability.png
+         /Users/fernandodelgado/Documents/university /fall 2026/laser physics /Laser_physics_project/figures/part1_space_cycle.png
