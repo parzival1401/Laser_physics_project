@@ -43,7 +43,7 @@ $$
 $$
 
 - Stability ranges: $5 < d < 5.26$ cm (A focuses on C) and $10 < d < 10.26$ cm (C's center of curvature at A's focus).
-- Use this as a check for the matrix code.
+- Use this as a check for the matrix code. *(Checked: B and the stability ranges match exactly; the code gives A = −1.52d² + **23.2**d − 79, so the slide's 23.3 looks like a typo; C's −0.01 is −0.016 rounded.)*
 
 ### Parameters
 
@@ -67,19 +67,19 @@ $$
 
 ### Tasks
 
-- [ ] **R1.** Calculate the ABCD round-trip matrix starting at B, with the Kerr focal length $f$ as the only parameter.
-- [ ] **R2.** Calculate the matrix $A_f B_f C_f D_f$ from B to K.
-- [ ] **R3.** Calculate the beam sizes $w_B$ (at B) and $w_K$ (at K) for the linear cavity, $1/f = 0$.
-- [ ] **R4.** Calculate the Kerr lens $f$ from $W = 2$ nJ, $\tau = 230$ fs, $w_K$ from R3, $n_2$ and $\ell$.
-- [ ] **R5. Cycle the beam in the cavity (space):** iterate the q-parameter round trip by round trip,
+- [x] **R1.** Calculate the ABCD round-trip matrix starting at B, with the Kerr focal length $f$ as the only parameter.
+- [x] **R2.** Calculate the matrix $A_f B_f C_f D_f$ from B to K.
+- [x] **R3.** Calculate the beam sizes $w_B$ (at B) and $w_K$ (at K) for the linear cavity, $1/f = 0$.
+- [x] **R4.** Calculate the Kerr lens $f$ from $W = 2$ nJ, $\tau = 230$ fs, $w_K$ from R3, $n_2$ and $\ell$.
+- [x] **R5. Cycle the beam in the cavity (space):** iterate the q-parameter round trip by round trip,
 
   $$
   \frac{1}{q_i} = \frac{C + D/q_{i-1}}{A + B/q_{i-1}},
   $$
 
   recomputing the Kerr lens from the current $w_K$ at each round trip.
-- [ ] **R6.** Plot $w_B$ against round-trip index.
-- [ ] **R7 (extra credit).** Repeat R5–R6 with $d_2 = 5.0$ cm and $d_1 = 5.25$ cm.
+- [x] **R6.** Plot $w_B$ against round-trip index.
+- [x] **R7 (extra credit).** Repeat R5–R6 with $d_2 = 5.0$ cm and $d_1 = 5.25$ cm.
 
 ---
 
@@ -134,12 +134,12 @@ Alternatively, start at the crystal, $\begin{pmatrix}1 & 2\psi''\\0&1\end{pmatri
 
 ### Tasks
 
-- [ ] **R8.** Calculate the time lens $\ddot\Phi$ from the parameters above.
-- [ ] **R9.** Build the time-cavity round-trip matrix and check stability.
-- [ ] **R10.** Find the steady-state pulse duration at the cavity end and in the crystal.
-- [ ] **R11. Cycle the cavity in time:** iterate the time q-parameter with the same recursion as R5, **recalculating $\ddot\Phi$ at each round trip** from the current pulse duration.
-- [ ] **R12.** Plot pulse duration against round-trip index (implied by analogy with R6).
-- [ ] **R12b.** Run Part II twice, once with the fixed 15 μm waist and once with $w_K$ from Part I (R3), and compare the results.
+- [x] **R8.** Calculate the time lens $\ddot\Phi$ from the parameters above.
+- [x] **R9.** Build the time-cavity round-trip matrix and check stability.
+- [x] **R10.** Find the steady-state pulse duration at the cavity end and in the crystal.
+- [x] **R11. Cycle the cavity in time:** iterate the time q-parameter with the same recursion as R5, **recalculating $\ddot\Phi$ at each round trip** from the current pulse duration.
+- [x] **R12.** Plot pulse duration against round-trip index (implied by analogy with R6).
+- [x] **R12b.** Run Part II twice, once with the fixed 15 μm waist and once with $w_K$ from Part I (R3), and compare the results.
 
 ---
 
@@ -158,8 +158,8 @@ The slides give no explicit tasks for Part III, only reference material:
 
 Inferred requirement:
 
-- [ ] **R13.** Couple Parts I and II: at each round trip, use the space waist $w_K$ to compute $\ddot\Phi$ (time) and the pulse duration $\tau$ to compute the Kerr lens $f$ (space). Iterate both together to a joint steady state.
-- [ ] **R14.** Plot $w_B$ and $\tau$ against round-trip index for the coupled simulation.
+- [x] **R13.** Couple Parts I and II: at each round trip, use the space waist $w_K$ to compute $\ddot\Phi$ (time) and the pulse duration $\tau$ to compute the Kerr lens $f$ (space). Iterate both together to a joint steady state.
+- [x] **R14.** Plot $w_B$ and $\tau$ against round-trip index for the coupled simulation.
 
 ---
 
@@ -177,6 +177,20 @@ Inferred requirement:
 - **Time cavity waist:** run both the fixed 15 μm and $w_K$ from Part I, and compare (R12b).
 - **Part III:** coupled iteration only. $w_K$ updates $\ddot\Phi$, $\tau$ updates the Kerr $f$; iterate to a joint steady state and plot $w_B$ and $\tau$ against round trip (R13–R14). No waist-along-cavity profile plot.
 
+## Implementation
+
+| Part | Script | Results | Figure |
+|---|---|---|---|
+| Core model | `src/LaserCavity.jl` | | |
+| I, space | `scripts/part1_space.jl` | `results/part1_space.txt` | `figures/part1_stability.png`, `figures/part1_space_cycle.png` |
+| II, time | `scripts/part2_time.jl` | `results/part2_time.txt` | `figures/part2_time_cycle.png` |
+| III, coupled | `scripts/part3_coupled.jl` | `results/part3_coupled.txt` | `figures/part3_coupled_cycle.png` |
+| Tests | `test/runtests.jl` | 11 passing | |
+
+Run everything with `julia --project=. scripts/run_all.jl`.
+
 ## Still open
 
 - [ ] Deliverable format (code only, report, slides) and due date.
+- [ ] Peak-intensity convention. Slide 4 gives $W = (\pi w^2/2)\,\tau\sqrt{\pi/2}\,I_0$, but the shortcut formulas on slide 3 ($f = \pi w^4\tau/(8n_2\ell W)$, $\ddot\Phi = 16n_2\ell W/(\lambda\tau^3w^2)$) drop the $\sqrt{\pi/2}$. The code uses the slide-4 form (`gauss_time_factor = √(π/2)`). Setting it to 1 makes the Kerr effect 25% stronger; for example, the self-consistent pulse at w = 15 µm goes from 311 fs to 249 fs.
+- [ ] Whether 230 fs is $\tau_g$ (the $1/e^2$ half-width used in the formulas, as assumed) or the FWHM.
