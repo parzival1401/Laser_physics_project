@@ -91,15 +91,15 @@ const body = [
   new Paragraph({ spacing: { after: 240 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: ACCENT, space: 4 } }, children: [] }),
 
   H1("Summary"),
-  P("This report describes a numerical simulation of a Kerr-lens mode-locked laser cavity built with ray-transfer (ABCD) matrices. The cavity is simulated in space, tracking the Gaussian beam radius; in time, tracking the Gaussian pulse duration through the space–time analogy; and with both coupled through the Kerr effect in the crystal. The code reproduces the reference cavity matrix and stability ranges given in the project slides. In the main configuration the beam and the pulse oscillate around a self-consistent steady state (beam radius 713 µm at the flat mirror, pulse duration 359 fs in the crystal) instead of converging to it. In the extra-credit configuration, which sits close to the edge of its stability range, the beam diverges after about 1,350 round trips when the pulse duration is held fixed, and the pulse broadens without limit when space and time are coupled."),
+  P("This report describes a numerical simulation of a Kerr-lens mode-locked laser cavity built with ray-transfer (ABCD) matrices. The cavity is simulated in space, tracking the Gaussian beam radius; in time, tracking the Gaussian pulse duration through the space–time analogy; and with both coupled through the Kerr effect in the crystal. The code reproduces the expected cavity matrix and stability ranges. In the main configuration the beam and the pulse oscillate around a self-consistent steady state (beam radius 713 µm at the flat mirror, pulse duration 359 fs in the crystal) instead of converging to it. In the extra-credit configuration, which sits close to the edge of its stability range, the beam diverges after about 1,350 round trips when the pulse duration is held fixed, and the pulse broadens without limit when space and time are coupled."),
 
   H1("1. What was done"),
-  P("The project slides define a complete simulation of a mode-locked laser in three parts, plus an extra-credit variation:"),
+  P("The project is a complete simulation of a mode-locked laser in three parts, plus an extra-credit variation:"),
   Bullet("**Part I, cavity in space.** Build the round-trip ABCD matrix of the cavity with the Kerr crystal as a thin, intensity-dependent lens; find the cold-cavity mode (no Kerr lens); then cycle the beam round trip by round trip, recomputing the Kerr lens each time, and plot the beam radius at the flat end mirror."),
   Bullet("**Part II, cavity in time.** Build the equivalent cavity in time, where group-delay dispersion plays the role of free-space propagation and self-phase modulation in the crystal acts as a time lens; find the steady-state pulse duration; then cycle the pulse round trip by round trip."),
   Bullet("**Part III, both in time and space.** Couple the two models: at each round trip the beam radius in the crystal sets the time lens, and the pulse duration sets the Kerr lens."),
   Bullet("**Extra credit.** Repeat the simulation with the crystal 5.25 cm from the curved mirror and 5.0 cm from the lens (d_{1} = 5.25 cm, d_{2} = 5.0 cm), which puts the lens–mirror distance at 10.25 cm."),
-  P("All code is written in Julia, with Optim for the steady-state solutions and CairoMakie for the figures. It is in the GitHub repository github.com/parzival1401/Laser_physics_project: the model is in src/LaserCavity.jl, one script per part is in scripts/, and the printed results are in results/. Eleven unit tests check the model against the slides and against known Gaussian-beam results."),
+  P("All code is written in Julia, with Optim for the steady-state solutions and CairoMakie for the figures. It is in the GitHub repository github.com/parzival1401/Laser_physics_project: the model is in src/LaserCavity.jl, one script per part is in scripts/, and the printed results are in results/. Eleven unit tests check the model against the expected cavity matrix and against known Gaussian-beam results."),
 
   H1("2. Method"),
   H2("2.1 Cavity in space"),
@@ -109,7 +109,7 @@ const body = [
   Eq("f = w_{K}^{2} / (4 n_{2} ℓ I_{0}),     W = (π w^{2}/2) · τ · √(π/2) · I_{0}"),
   P("where *I*_{0} is the peak intensity of a pulse of energy *W* and duration *τ*. To cycle the cavity, *q* at B is propagated to K, the beam radius there gives the Kerr lens, the round-trip matrix is rebuilt with that lens, and *q* is advanced one round trip:"),
   Eq("1/q_{i} = (C + D/q_{i−1}) / (A + B/q_{i−1})"),
-  P("As in the slides, one Kerr focal length is used for both passes. In the main cavity this is exact, because K sits at the centre of curvature of C and is imaged back onto itself."),
+  P("One Kerr focal length is used for both passes. In the main cavity this is exact, because K sits at the centre of curvature of C and is imaged back onto itself."),
 
   H2("2.2 Cavity in time"),
   P("In the space–time analogy, dispersion *ψ*″ replaces the propagation distance, and the quadratic phase that self-phase modulation writes on the pulse acts as a lens of strength"),
@@ -120,25 +120,25 @@ const body = [
   P("In Part III, both lenses are computed from the current beam radius in the crystal and the current pulse duration at every round trip. Steady states are solved directly with Optim: Brent's method finds the pulse duration that reproduces itself in the time cavity, and Nelder–Mead finds the beam radius and pulse duration that reproduce themselves in the coupled cavity."),
 
   H1("3. Simulation parameters"),
-  ...Tbl("Parameters used in all simulations.", ["Parameter", "Value", "Source"], [
-    ["B–A distance *L*", "100 cm", "Slides 2–3"],
-    ["Focal length of lens A, *f*_{A}", "5 cm", "Slide 2"],
-    ["Focal length of mirror C, *f*_{C}", "2.5 cm (*R* = 5 cm)", "Slide 2"],
-    ["Main cavity: A–K, K–C", "*d*_{2} = 5.05 cm, *d*_{1} = 5.00 cm", "Slide 3"],
-    ["Extra credit: A–K, K–C", "*d*_{2} = 5.00 cm, *d*_{1} = 5.25 cm", "Slide 4"],
-    ["Wavelength *λ*", "800 nm", "Assumed (Ti:sapphire); not given"],
-    ["Nonlinear index *n*_{2}", "10^{−15} cm^{2}/W", "Slide 4"],
-    ["Crystal thickness *ℓ*", "2 mm", "Slide 4"],
-    ["Intracavity pulse energy *W*", "2 nJ", "Slide 4"],
-    ["Initial pulse duration *τ*_{0}", "230 fs, taken as the 1/e^{2} half-width", "Slide 4"],
-    ["Dispersion *ψ*″", "−2200 fs^{2} per pass", "Slide 9"],
-    ["Beam radius in crystal, Part II", "15 µm and 16.35 µm", "Slide 9; Part I result"],
-    ["Round trips simulated", "300 (main), 3000 (extra credit), 400 (time)", "Chosen"],
-  ], [3200, 3560, 2600]),
+  ...Tbl("Parameters used in all simulations.", ["Parameter", "Value"], [
+    ["B–A distance *L*", "100 cm"],
+    ["Focal length of lens A, *f*_{A}", "5 cm"],
+    ["Focal length of mirror C, *f*_{C}", "2.5 cm (*R* = 5 cm)"],
+    ["Main cavity: A–K, K–C", "*d*_{2} = 5.05 cm, *d*_{1} = 5.00 cm"],
+    ["Extra credit: A–K, K–C", "*d*_{2} = 5.00 cm, *d*_{1} = 5.25 cm"],
+    ["Wavelength *λ*", "800 nm (Ti:sapphire)"],
+    ["Nonlinear index *n*_{2}", "10^{−15} cm^{2}/W"],
+    ["Crystal thickness *ℓ*", "2 mm"],
+    ["Intracavity pulse energy *W*", "2 nJ"],
+    ["Initial pulse duration *τ*_{0}", "230 fs (1/e^{2} half-width)"],
+    ["Dispersion *ψ*″", "−2200 fs^{2} per pass"],
+    ["Beam radius in crystal, Part II", "15 µm, and 16.35 µm from Part I"],
+    ["Round trips simulated", "300 (main), 3000 (extra credit), 400 (time)"],
+  ], [4200, 5160]),
 
   H1("4. Results and graph analysis"),
-  H2("4.1 Check against the slides"),
-  P("Fitting the cold-cavity round-trip matrix as a function of the A–C distance *d* gives B(*d*) = −144.4*d*^{2} + 2242*d* − 7800, identical to slide 2, and A(*d*) = D(*d*) = −1.52*d*^{2} + 23.2*d* − 79. The slide prints 23.3 for the linear coefficient; since every other coefficient matches, this is most likely a typo. The computed stability ranges are 5.000–5.263 cm and 10.000–10.263 cm, matching the slide's 5–5.26 cm and 10–10.26 cm."),
+  H2("4.1 Check of the cavity matrix"),
+  P("Fitting the cold-cavity round-trip matrix as a function of the A–C distance *d* gives B(*d*) = −144.4*d*^{2} + 2242*d* − 7800 and A(*d*) = D(*d*) = −1.52*d*^{2} + 23.2*d* − 79, in agreement with the expected matrix (whose quoted linear coefficient of A, 23.3, is most likely a typo for 23.2). The computed stability ranges are 5.000–5.263 cm and 10.000–10.263 cm, as expected (5 < *d* < 5.26 cm and 10 < *d* < 10.26 cm)."),
   ...Figure("part1_stability.png", 1800, 720, "Stability parameter (A + D)/2 of the cold cavity against the A–C distance. The shaded band is the stable region, |A + D|/2 < 1.", 5.6),
   P("**Analysis.** Within each range the stability parameter varies almost linearly with *d* and crosses ±1 at the edges. The main cavity (*d* = 10.05 cm) sits well inside range II at (A + D)/2 = 0.636. The extra-credit cavity (*d* = 10.25 cm) is at −0.895, only 0.013 cm from the edge. This proximity to the edge explains its very different behaviour below."),
 
@@ -181,8 +181,8 @@ const body = [
   P("In the extra-credit cavity, the time lens is so weak that the time cavity is barely confined. The pulse broadens monotonically: it exceeds ten times its initial duration by round trip 63, passes the 4.1 ps steady state at round trip 114, and reaches 108 ps after 3000 round trips. Because Φ̈ falls as 1/*τ*^{3}, every increase in duration weakens the confinement further. The longer pulse also switches off the spatial Kerr lens, so the beam stays near its cold-cavity size (231–234 µm) instead of diverging as in Part I. The cavity therefore keeps a stable beam but does not mode-lock."),
 
   H2("4.5 Effect of the peak-intensity convention"),
-  P("Slide 4 relates the pulse energy to the peak intensity with a √(π/2) factor from the time integral of the Gaussian pulse; the shortcut formulas on slide 3 omit it. The results above use slide 4; Table 5 compares the two."),
-  ...Tbl("Key results under the two conventions.", ["Quantity", "Slide 4, with √(π/2)", "Slide 3 shortcut"], [
+  P("The full Gaussian expression relates the pulse energy to the peak intensity with a √(π/2) factor from the time integral of the pulse, W = (π*w*^{2}/2)·*τ*·√(π/2)·*I*_{0}. The simplified expressions *f* = π*w*^{4}*τ*/(8*n*_{2}ℓ*W*) and Φ̈ = 16*n*_{2}ℓ*W*/(*λτ*^{3}*w*^{2}) omit it. The results above use the full expression; Table 5 compares the two."),
+  ...Tbl("Key results under the two conventions.", ["Quantity", "Full expression, with √(π/2)", "Simplified expression"], [
     ["Peak intensity at *w*_{K}, 230 fs", "1.65 GW/cm^{2}", "2.07 GW/cm^{2}"],
     ["Kerr focal length, main / extra credit", "2.02 / 254 cm", "1.61 / 203 cm"],
     ["Main cycling, *w*_{B} range", "697–748 µm", "697–763 µm"],
@@ -190,14 +190,14 @@ const body = [
     ["Self-consistent *τ*, w = 16.35 µm", "369 fs", "295 fs"],
     ["Joint steady state, main: *w*_{B} / *τ*", "713 µm / 359 fs", "723 µm / 282 fs"],
   ], [3800, 2780, 2780]),
-  P("**Analysis.** Dropping √(π/2) ≈ 1.25 makes the Kerr effect 25% stronger in both space and time, which shortens the self-consistent pulses by about 20% and enlarges the spatial oscillation slightly. With the shortcut, the 15 µm time cavity settles at 249 fs, close to the 230 fs given on the slides. Every qualitative conclusion is the same under both conventions."),
+  P("**Analysis.** Dropping √(π/2) ≈ 1.25 makes the Kerr effect 25% stronger in both space and time, which shortens the self-consistent pulses by about 20% and enlarges the spatial oscillation slightly. With the simplified expression, the 15 µm time cavity settles at 249 fs, close to the 230 fs initial duration. Every qualitative conclusion is the same under both conventions."),
 
   H1("5. Conclusions"),
-  Bullet("The ABCD model reproduces the reference cavity matrix and both stability ranges from the slides."),
-  Bullet("In the main cavity the Kerr lens is strong (*f* ≈ 2–3 cm) and changes the mode noticeably. The joint space–time steady state is a beam radius of 713 µm at the flat mirror and a pulse duration of 359 fs in the crystal (282 fs with the slide-3 shortcut)."),
+  Bullet("The ABCD model reproduces the expected cavity matrix and both stability ranges."),
+  Bullet("In the main cavity the Kerr lens is strong (*f* ≈ 2–3 cm) and changes the mode noticeably. The joint space–time steady state is a beam radius of 713 µm at the flat mirror and a pulse duration of 359 fs in the crystal (282 fs with the simplified expression)."),
   Bullet("Because the model has no loss, gain or aperture, the round-trip iteration oscillates around the steady state instead of converging to it. Adding a Kerr aperture or gain saturation is the natural next step to model the actual mode-locking mechanism."),
   Bullet("The extra-credit cavity sits only 0.013 cm from the edge of its stability range. In space alone the beam diverges after about 1,350 round trips; with space and time coupled, the beam survives but the pulse is not confined and broadens past 100 ps."),
-  P("**Limitations.** The crystal is treated as a thin lens with one focal length per round trip; the wavelength (800 nm) is assumed because the slides do not state it; the 230 fs initial duration is taken as the 1/e^{2} half-width; and astigmatism from the folding mirrors is ignored."),
+  P("**Limitations.** The crystal is treated as a thin lens with one focal length per round trip; the wavelength is taken as 800 nm; the 230 fs initial duration is taken as the 1/e^{2} half-width; and astigmatism from the folding mirrors is ignored."),
 ];
 
 const doc = new Document({

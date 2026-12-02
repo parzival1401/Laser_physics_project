@@ -6,8 +6,8 @@ ph = Physics()
 rep = Report("part2_time.txt")
 τ0 = 230.0
 wK_lin = linear_mode(MAIN, ph).wK
-waists = (("w = 15 µm (slide 9)", 15e-4, BLUE),
-          (@sprintf("w = w_K = %.2f µm (Part I cold cavity)", wK_lin * 1e4), wK_lin, ORANGE))
+waists = (("w = 15 µm", 15e-4, BLUE),
+          (@sprintf("w = w_K = %.2f µm (from Part I)", wK_lin * 1e4), wK_lin, ORANGE))
 
 rep(@sprintf("Time cavity: ψ'' = %.0f fs² per pass, n2 = %.0e cm²/W, ℓ = %.1f mm, W = %.0f nJ, λ = %.0f nm",
              ph.ψ2, ph.n2, ph.ℓ * 10, ph.W * 1e9, ph.λ * 1e7))

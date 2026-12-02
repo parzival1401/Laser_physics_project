@@ -1,6 +1,6 @@
 Time cavity: ψ'' = -2200 fs² per pass, n2 = 1e-15 cm²/W, ℓ = 2.0 mm, W = 2 nJ, λ = 800 nm
 
-════ w = 15 µm (slide 9) ════
+════ w = 15 µm ════
 R8.  I0 = 1.963e+09 W/cm², Φ̈ = 2.332e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1233 rad)
 R9.  Round trip from end mirror M4 (slide 7):
 [     0.98974      -4377.4 ]
@@ -14,7 +14,7 @@ R10. With Φ̈(230 fs): τ at M4 = 247.54 fs, τ in crystal = 248.18 fs (check f
      (with the slide-3 shortcut W = (πw²/2)τI₀, i.e. no √(π/2): Φ̈(230 fs) = 2.922e-06 fs⁻², self-consistent τ = 248.76 fs)
 R11. Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates 228.5–487.6 fs, mean 384.4 fs
 
-════ w = w_K = 16.35 µm (Part I cold cavity) ════
+════ w = w_K = 16.35 µm (from Part I) ════
 R8.  I0 = 1.652e+09 W/cm², Φ̈ = 1.962e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1038 rad)
 R9.  Round trip from end mirror M4 (slide 7):
 [     0.99137        -4381 ]
