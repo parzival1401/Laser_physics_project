@@ -29,8 +29,14 @@ using .LaserCavity, Test, LinearAlgebra
         @test propagate(lm.M, lm.qB) ≈ lm.qB
         Φ = kerr_time_lens(ph, 15e-4, 230.0)
         tm = time_mode(ph, Φ)
-        pk = eigen_param(time_roundtrip_crystal(ph, Φ); upper = true)
+        pk = eigen_param(time_roundtrip_crystal(ph, Φ); upper = false)
         @test pulse_duration(pk) ≈ tm.τ_K
+    end
+    @testset "damping keeps the eigenmode and converges onto it" begin
+        lm = linear_mode(MAIN, ph)
+        @test propagate(damp(lm.M, -0.1), lm.qB) ≈ lm.qB
+        s = cycle_space(MAIN, ph; N = 400, ε = -0.1, q0 = q_waist(500e-4, ph.λ))
+        @test s.wB[end] ≈ s.wB[end-1] rtol = 1e-6
     end
     @testset "Gaussian pulse through dispersion" begin
         τ, ψ = 100.0, 5000.0
