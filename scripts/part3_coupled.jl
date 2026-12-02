@@ -1,38 +1,10 @@
 # Part III — both in time and space (REQUIREMENTS.md R13–R14).
 module Part3Coupled
 include(joinpath(@__DIR__, "common.jl"))
-using Optim
 
 ph = Physics()
 rep = Report("part3_coupled.txt")
 τ0 = 230.0
-
-"""
-Joint steady state: (w_K, τ) such that the space eigenmode for the Kerr lens
-f(w_K, τ) has radius w_K at K, and the time eigenmode for Φ̈(w_K, τ) has
-duration τ in the crystal. Solved with Nelder–Mead on log-variables.
-"""
-function joint_steady_state(c, ph; w_guess, τ_guess)
-    function next(w, τ)
-        M = space_roundtrip(c, kerr_power(ph, w, τ))
-        qB = eigen_param(M; upper = false)
-        tm = time_mode(ph, kerr_time_lens(ph, w, τ))
-        (qB === nothing || !tm.stable) && return nothing
-        return beam_radius(propagate(B_to_K(c), qB), ph.λ), tm.τ_K, beam_radius(qB, ph.λ)
-    end
-    function cost(x)
-        w, τ = exp(x[1]), exp(x[2])
-        r = next(w, τ)
-        r === nothing && return 1e6
-        return log(r[1] / w)^2 + log(r[2] / τ)^2
-    end
-    res = optimize(cost, [log(w_guess), log(τ_guess)], NelderMead(),
-                   Optim.Options(g_tol = 1e-16, iterations = 20_000))
-    w, τ = exp.(Optim.minimizer(res))
-    r = next(w, τ)
-    return (; wK = w, τ, wB = r === nothing ? NaN : r[3], resid = sqrt(Optim.minimum(res)),
-            f = 1 / kerr_power(ph, w, τ), Φ = kerr_time_lens(ph, w, τ))
-end
 
 cases = (("Main cavity", MAIN, BLUE, 400), ("Extra credit", EXTRA_CREDIT, ORANGE, 3000))
 sims = []

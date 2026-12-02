@@ -15,7 +15,7 @@ Units: lengths in cm, times in fs, energy in J, intensity in W/cm².
 """
 module LaserCavity
 
-using LinearAlgebra, Printf
+using LinearAlgebra, Printf, Optim
 
 export Physics, SpaceCavity, MAIN, EXTRA_CREDIT,
        translate, thin_lens, time_lens, propagate,
@@ -23,7 +23,8 @@ export Physics, SpaceCavity, MAIN, EXTRA_CREDIT,
        peak_intensity, kerr_power, kerr_time_lens,
        B_to_K, space_roundtrip, roundtrip_polynomial, linear_mode,
        time_roundtrip_end, time_roundtrip_crystal, time_mode,
-       cycle_space, cycle_time, cycle_coupled
+       cycle_space, cycle_time, cycle_coupled,
+       time_self_consistent, joint_steady_state
 
 # ───────────────────────── physical constants ─────────────────────────
 
@@ -255,6 +256,47 @@ function cycle_coupled(c::SpaceCavity, ph::Physics; τ0 = 230.0, N = 200,
         p = propagate(time_roundtrip_crystal(ph, Φ), p)
     end
     return (; n = 0:N, wB, wK, τ, f, Φ = Φs)
+end
+
+"""
+    time_self_consistent(ph, w)
+
+Pulse duration τ (fs) in the crystal that reproduces itself: the time-cavity
+eigenmode for `Φ̈(w, τ)` has duration `τ`. Solved with Optim's Brent method.
+Returns `(τ, residual, mode)`.
+"""
+function time_self_consistent(ph::Physics, w)
+    g(τ) = (r = time_mode(ph, kerr_time_lens(ph, w, τ)); r.stable ? (r.τ_K - τ)^2 : 1e12)
+    res = optimize(g, 20.0, 5000.0, Brent())
+    τs = Optim.minimizer(res)
+    return τs, sqrt(Optim.minimum(res)), time_mode(ph, kerr_time_lens(ph, w, τs))
+end
+
+"""
+Joint steady state: (w_K, τ) such that the space eigenmode for the Kerr lens
+f(w_K, τ) has radius w_K at K, and the time eigenmode for Φ̈(w_K, τ) has
+duration τ in the crystal. Solved with Nelder–Mead on log-variables.
+"""
+function joint_steady_state(c::SpaceCavity, ph::Physics; w_guess, τ_guess)
+    function next(w, τ)
+        M = space_roundtrip(c, kerr_power(ph, w, τ))
+        qB = eigen_param(M; upper = false)
+        tm = time_mode(ph, kerr_time_lens(ph, w, τ))
+        (qB === nothing || !tm.stable) && return nothing
+        return beam_radius(propagate(B_to_K(c), qB), ph.λ), tm.τ_K, beam_radius(qB, ph.λ)
+    end
+    function cost(x)
+        w, τ = exp(x[1]), exp(x[2])
+        r = next(w, τ)
+        r === nothing && return 1e6
+        return log(r[1] / w)^2 + log(r[2] / τ)^2
+    end
+    res = optimize(cost, [log(w_guess), log(τ_guess)], NelderMead(),
+                   Optim.Options(g_tol = 1e-16, iterations = 20_000))
+    w, τ = exp.(Optim.minimizer(res))
+    r = next(w, τ)
+    return (; wK = w, τ, wB = r === nothing ? NaN : r[3], resid = sqrt(Optim.minimum(res)),
+            f = 1 / kerr_power(ph, w, τ), Φ = kerr_time_lens(ph, w, τ))
 end
 
 end # module

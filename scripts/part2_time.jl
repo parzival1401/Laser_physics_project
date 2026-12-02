@@ -1,7 +1,6 @@
 # Part II — cavity in time (REQUIREMENTS.md R8–R12b).
 module Part2Time
 include(joinpath(@__DIR__, "common.jl"))
-using Optim
 
 ph = Physics()
 rep = Report("part2_time.txt")
@@ -9,14 +8,6 @@ rep = Report("part2_time.txt")
 wK_lin = linear_mode(MAIN, ph).wK
 waists = (("w = 15 µm (slide 9)", 15e-4, BLUE),
           (@sprintf("w = w_K = %.2f µm (Part I cold cavity)", wK_lin * 1e4), wK_lin, ORANGE))
-
-"Self-consistent pulse duration in the crystal: τ such that the cavity mode for Φ̈(τ) has duration τ."
-function self_consistent(ph, w)
-    g(τ) = (r = time_mode(ph, kerr_time_lens(ph, w, τ)); r.stable ? (r.τ_K - τ)^2 : 1e12)
-    res = optimize(g, 20.0, 5000.0, Brent())
-    τs = Optim.minimizer(res)
-    return τs, sqrt(Optim.minimum(res)), time_mode(ph, kerr_time_lens(ph, w, τs))
-end
 
 rep(@sprintf("Time cavity: ψ'' = %.0f fs² per pass, n2 = %.0e cm²/W, ℓ = %.1f mm, W = %.0f nJ, λ = %.0f nm",
              ph.ψ2, ph.n2, ph.ℓ * 10, ph.W * 1e9, ph.λ * 1e7))
@@ -35,11 +26,11 @@ for (label, w, col) in waists
     pk = eigen_param(Mk; upper = true)
     rep(@sprintf("R10. With Φ̈(230 fs): τ at M4 = %.2f fs, τ in crystal = %.2f fs (check from crystal matrix: %.2f fs)",
                  tm.τ_end, tm.τ_K, pulse_duration(pk)))
-    τs, resid, ts = self_consistent(ph, w)
+    τs, resid, ts = time_self_consistent(ph, w)
     rep(@sprintf("     Self-consistent (Optim/Brent): τ_crystal = %.2f fs, τ_M4 = %.2f fs, (A+D)/2 = %.5f, residual %.1e fs",
                  τs, ts.τ_end, ts.m, resid))
     ph1 = Physics(gauss_time_factor = 1.0)
-    τs1, _, _ = self_consistent(ph1, w)
+    τs1, _, _ = time_self_consistent(ph1, w)
     rep(@sprintf("     (with the slide-3 shortcut W = (πw²/2)τI₀, i.e. no √(π/2): Φ̈(230 fs) = %.4g fs⁻², self-consistent τ = %.2f fs)",
                  kerr_time_lens(ph1, w, τ0), τs1))
     t = cycle_time(ph; w, τ0, N = 400)
