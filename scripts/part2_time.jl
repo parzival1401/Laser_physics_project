@@ -1,4 +1,4 @@
-# Part II — cavity in time (REQUIREMENTS.md R8–R12b).
+# Part II — cavity in time.
 module Part2Time
 include(joinpath(@__DIR__, "common.jl"))
 
@@ -17,24 +17,24 @@ for (label, w, col) in waists
     rep("════ $label ════")
     I0 = peak_intensity(ph, w, τ0)
     Φ = kerr_time_lens(ph, w, τ0)
-    rep(@sprintf("R8.  I0 = %.4g W/cm², Φ̈ = %.4g fs⁻²  (Kerr phase 4n₂kℓI₀ = %.4f rad)", I0, Φ, Φ * τ0^2))
+    rep(@sprintf("I0 = %.4g W/cm², Φ̈ = %.4g fs⁻²  (Kerr phase 4n₂kℓI₀ = %.4f rad)", I0, Φ, Φ * τ0^2))
     Me = time_roundtrip_end(ph, Φ); Mk = time_roundtrip_crystal(ph, Φ)
-    rep("R9.  Round trip from end mirror M4 (slide 7):\n" * fmtmat(Me))
-    rep("     Round trip from the crystal (slide 8):\n" * fmtmat(Mk))
+    rep("Round trip from end mirror M4:\n" * fmtmat(Me))
+    rep("Round trip from the crystal:\n" * fmtmat(Mk))
     tm = time_mode(ph, Φ)
-    rep(@sprintf("     stability (A+D)/2 = 1 + 2ψ''Φ̈ = %.5f → %s", tm.m, tm.stable ? "stable" : "UNSTABLE"))
-    pk = eigen_param(Mk; upper = true)
-    rep(@sprintf("R10. With Φ̈(230 fs): τ at M4 = %.2f fs, τ in crystal = %.2f fs (check from crystal matrix: %.2f fs)",
+    rep(@sprintf("Stability (A+D)/2 = 1 + 2ψ''Φ̈ = %.5f → %s", tm.m, tm.stable ? "stable" : "UNSTABLE"))
+    pk = eigen_param(Mk; upper = false)
+    rep(@sprintf("With Φ̈(230 fs): τ at M4 = %.2f fs, τ in crystal = %.2f fs (check from crystal matrix: %.2f fs)",
                  tm.τ_end, tm.τ_K, pulse_duration(pk)))
     τs, resid, ts = time_self_consistent(ph, w)
-    rep(@sprintf("     Self-consistent (Optim/Brent): τ_crystal = %.2f fs, τ_M4 = %.2f fs, (A+D)/2 = %.5f, residual %.1e fs",
+    rep(@sprintf("Self-consistent (Optim/Brent): τ_crystal = %.2f fs, τ_M4 = %.2f fs, (A+D)/2 = %.5f, residual %.1e fs",
                  τs, ts.τ_end, ts.m, resid))
-    ph1 = Physics(gauss_time_factor = 1.0)
+    ph1 = Physics(gauss_time_factor = sqrt(π / 2))
     τs1, _, _ = time_self_consistent(ph1, w)
-    rep(@sprintf("     (with the slide-3 shortcut W = (πw²/2)τI₀, i.e. no √(π/2): Φ̈(230 fs) = %.4g fs⁻², self-consistent τ = %.2f fs)",
+    rep(@sprintf("(with the exact Gaussian time integral W = (πw²/2)τ√(π/2)I₀: Φ̈(230 fs) = %.4g fs⁻², self-consistent τ = %.2f fs)",
                  kerr_time_lens(ph1, w, τ0), τs1))
     t = cycle_time(ph; w, τ0, N = 400)
-    rep(@sprintf("R11. Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates %.1f–%.1f fs, mean %.1f fs",
+    rep(@sprintf("Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates %.1f–%.1f fs, mean %.1f fs",
                  extrema(t.τ)..., sum(t.τ) / length(t.τ)))
     rep()
     push!(runs, (; label, w, col, t, τs))

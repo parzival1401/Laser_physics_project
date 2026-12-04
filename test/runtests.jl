@@ -8,9 +8,9 @@ using .LaserCavity, Test, LinearAlgebra
     rt(d) = space_roundtrip(SpaceCavity(d2 = d, d1 = 0.0), 0.0)
     coef(i, j) = (y0 = rt(0.0)[i, j]; y1 = rt(1.0)[i, j]; y2 = rt(2.0)[i, j];
                   a = (y2 - 2y1 + y0) / 2; (a, y1 - y0 - a, y0))
-    @testset "slide-2 cold-cavity matrix" begin
+    @testset "cold-cavity matrix vs expected polynomial" begin
         @test all(isapprox.(coef(1, 2), (-144.4, 2242.0, -7800.0); rtol = 1e-3))
-        @test all(isapprox.(coef(1, 1), (-1.52, 23.2, -79.0); rtol = 1e-3))   # slide prints 23.3
+        @test all(isapprox.(coef(1, 1), (-1.52, 23.2, -79.0); rtol = 1e-3))   # reference value rounds to 23.3
         @test coef(1, 1) == coef(2, 2)
         for d in (5.1, 10.1)
             @test det(rt(d)) ≈ 1

@@ -1,14 +1,14 @@
-# Compare the two peak-intensity conventions in the slides:
-#   slide 4: W = (πw²/2) τ √(π/2) I0   (gauss_time_factor = √(π/2), used by default)
-#   slide 3: W = (πw²/2) τ I0           (gauss_time_factor = 1, the shortcut formulas)
+# Compare the two ways of linking pulse energy and peak intensity:
+#   simplified: W = (πw²/2) τ I0          (gauss_time_factor = 1, the default)
+#   exact:      W = (πw²/2) τ √(π/2) I0   (gauss_time_factor = √(π/2))
 module ConventionComparison
 include(joinpath(@__DIR__, "common.jl"))
 
 rep = Report("convention_comparison.txt")
-rep("quantity | slide 4 (√(π/2)) | slide 3 shortcut")
-ph4 = Physics(); ph3 = Physics(gauss_time_factor = 1.0)
-wK = linear_mode(MAIN, ph4).wK; wKe = linear_mode(EXTRA_CREDIT, ph4).wK
-row(label, f) = rep(@sprintf("%s | %s | %s", label, f(ph4), f(ph3)))
+rep("quantity | simplified, W = (πw²/2)τI₀ (default) | exact, with √(π/2)")
+ph_simple = Physics(); ph_exact = Physics(gauss_time_factor = sqrt(π / 2))
+wK = linear_mode(MAIN, ph_simple).wK; wKe = linear_mode(EXTRA_CREDIT, ph_simple).wK
+row(label, f) = rep(@sprintf("%s | %s | %s", label, f(ph_simple), f(ph_exact)))
 row("Peak intensity at w_K main, 230 fs (W/cm²)", ph -> @sprintf("%.3g", peak_intensity(ph, wK, 230.0)))
 row("Kerr focal length, main (cm)", ph -> @sprintf("%.3g", 1 / kerr_power(ph, wK, 230.0)))
 row("Kerr focal length, extra credit (cm)", ph -> @sprintf("%.3g", 1 / kerr_power(ph, wKe, 230.0)))

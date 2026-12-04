@@ -43,9 +43,9 @@ end
 fmtmat(M; d = 5) = join(("[" * join((@sprintf("%12.*g", d, x) for x in M[i, :]), " ") * " ]"
                          for i in 1:size(M, 1)), "\n")
 
-"Save a figure to figures/ and return the path."
+"Save a figure to figures/ and return its path relative to the project root."
 function savefig(name, fig)
     p = joinpath(FIGDIR, name)
     save(p, fig; px_per_unit = 2)
-    return p
+    return relpath(p, ROOT)
 end

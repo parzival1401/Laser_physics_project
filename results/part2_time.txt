@@ -1,31 +1,31 @@
 Time cavity: ψ'' = -2200 fs² per pass, n2 = 1e-15 cm²/W, ℓ = 2.0 mm, W = 2 nJ, λ = 800 nm
 
 ════ w = 15 µm ════
-R8.  I0 = 1.963e+09 W/cm², Φ̈ = 2.332e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1233 rad)
-R9.  Round trip from end mirror M4 (slide 7):
-[     0.98974      -4377.4 ]
-[  4.6633e-06      0.98974 ]
-     Round trip from the crystal (slide 8):
-[     0.97948        -4400 ]
-[  4.6633e-06            1 ]
-     stability (A+D)/2 = 1 + 2ψ''Φ̈ = 0.98974 → stable
-R10. With Φ̈(230 fs): τ at M4 = 247.54 fs, τ in crystal = 248.18 fs (check from crystal matrix: 248.18 fs)
-     Self-consistent (Optim/Brent): τ_crystal = 310.84 fs, τ_M4 = 310.52 fs, (A+D)/2 = 0.99584, residual 1.6e-08 fs
-     (with the slide-3 shortcut W = (πw²/2)τI₀, i.e. no √(π/2): Φ̈(230 fs) = 2.922e-06 fs⁻², self-consistent τ = 248.76 fs)
-R11. Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates 228.5–487.6 fs, mean 384.4 fs
+I0 = 2.46e+09 W/cm², Φ̈ = 2.922e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1546 rad)
+Round trip from end mirror M4:
+[     0.98714      -4371.7 ]
+[  5.8446e-06      0.98714 ]
+Round trip from the crystal:
+[     0.97428        -4400 ]
+[  5.8446e-06            1 ]
+Stability (A+D)/2 = 1 + 2ψ''Φ̈ = 0.98714 → stable
+With Φ̈(230 fs): τ at M4 = 233.88 fs, τ in crystal = 234.63 fs (check from crystal matrix: 234.63 fs)
+Self-consistent (Optim/Brent): τ_crystal = 248.76 fs, τ_M4 = 248.13 fs, (A+D)/2 = 0.98984, residual 1.2e-07 fs
+(with the exact Gaussian time integral W = (πw²/2)τ√(π/2)I₀: Φ̈(230 fs) = 2.332e-06 fs⁻², self-consistent τ = 310.84 fs)
+Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates 223.0–281.4 fs, mean 254.0 fs
 
 ════ w = w_K = 16.35 µm (from Part I) ════
-R8.  I0 = 1.652e+09 W/cm², Φ̈ = 1.962e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1038 rad)
-R9.  Round trip from end mirror M4 (slide 7):
-[     0.99137        -4381 ]
-[  3.9247e-06      0.99137 ]
-     Round trip from the crystal (slide 8):
-[     0.98273        -4400 ]
-[  3.9247e-06            1 ]
-     stability (A+D)/2 = 1 + 2ψ''Φ̈ = 0.99137 → stable
-R10. With Φ̈(230 fs): τ at M4 = 258.50 fs, τ in crystal = 259.06 fs (check from crystal matrix: 259.06 fs)
-     Self-consistent (Optim/Brent): τ_crystal = 368.96 fs, τ_M4 = 368.77 fs, (A+D)/2 = 0.99791, residual 3.1e-07 fs
-     (with the slide-3 shortcut W = (πw²/2)τI₀, i.e. no √(π/2): Φ̈(230 fs) = 2.459e-06 fs⁻², self-consistent τ = 294.84 fs)
-R11. Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates 229.2–950.9 fs, mean 690.9 fs
+I0 = 2.071e+09 W/cm², Φ̈ = 2.459e-06 fs⁻²  (Kerr phase 4n₂kℓI₀ = 0.1301 rad)
+Round trip from end mirror M4:
+[     0.98918      -4376.2 ]
+[  4.9188e-06      0.98918 ]
+Round trip from the crystal:
+[     0.97836        -4400 ]
+[  4.9188e-06            1 ]
+Stability (A+D)/2 = 1 + 2ψ''Φ̈ = 0.98918 → stable
+With Φ̈(230 fs): τ at M4 = 244.24 fs, τ in crystal = 244.91 fs (check from crystal matrix: 244.91 fs)
+Self-consistent (Optim/Brent): τ_crystal = 294.84 fs, τ_M4 = 294.46 fs, (A+D)/2 = 0.99486, residual 2.8e-08 fs
+(with the exact Gaussian time integral W = (πw²/2)τ√(π/2)I₀: Φ̈(230 fs) = 1.962e-06 fs⁻², self-consistent τ = 368.96 fs)
+Cycling 400 round trips from an unchirped 230 fs pulse: τ oscillates 227.9–418.1 fs, mean 338.1 fs
 
-Figure: /Users/fernandodelgado/Documents/university /fall 2026/laser physics /Laser_physics_project/figures/part2_time_cycle.png
+Figure: figures/part2_time_cycle.png

@@ -1,9 +1,9 @@
-quantity | slide 4 (√(π/2)) | slide 3 shortcut
-Peak intensity at w_K main, 230 fs (W/cm²) | 1.65e+09 | 2.07e+09
-Kerr focal length, main (cm) | 2.02 | 1.61
-Kerr focal length, extra credit (cm) | 254 | 203
-Main cycling w_B range (µm) | 697–748 | 697–763
-Time lens Φ̈, w = 15 µm, 230 fs (fs⁻²) | 2.33e-06 | 2.92e-06
-Self-consistent τ, w = 15 µm (fs) | 311 | 249
-Self-consistent τ, w = w_K (fs) | 369 | 295
-Joint steady state, main: w_B (µm) / τ (fs) | 713 / 359 | 723 / 282
+quantity | simplified, W = (πw²/2)τI₀ (default) | exact, with √(π/2)
+Peak intensity at w_K main, 230 fs (W/cm²) | 2.07e+09 | 1.65e+09
+Kerr focal length, main (cm) | 1.61 | 2.02
+Kerr focal length, extra credit (cm) | 203 | 254
+Main cycling w_B range (µm) | 697–763 | 697–748
+Time lens Φ̈, w = 15 µm, 230 fs (fs⁻²) | 2.92e-06 | 2.33e-06
+Self-consistent τ, w = 15 µm (fs) | 249 | 311
+Self-consistent τ, w = w_K (fs) | 295 | 369
+Joint steady state, main: w_B (µm) / τ (fs) | 723 / 282 | 713 / 359

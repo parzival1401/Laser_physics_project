@@ -1,14 +1,14 @@
 ════ Main cavity (d2 = 5.05, d1 = 5.0 cm) ════
-R13. Joint steady state (Optim/Nelder–Mead): w_K = 16.127 µm, w_B = 712.97 µm, τ = 358.97 fs
-     Kerr lens f = 2.987 cm, time lens Φ̈ = 5.306e-07 fs⁻², residual 5.3e-09
-R14. Coupled cycling, 400 round trips from the cold-cavity beam and an unchirped 230 fs pulse:
-     w_B 680.6–746.5 µm, w_K 15.53–16.8 µm, τ 229.2–832.8 fs
+Joint steady state (Optim/Nelder–Mead): w_K = 15.994 µm, w_B = 722.82 µm, τ = 282.27 fs
+Kerr lens f = 1.814 cm, time lens Φ̈ = 1.39e-06 fs⁻², residual 6.4e-10
+Coupled cycling, 400 round trips from the cold-cavity beam and an unchirped 230 fs pulse:
+  w_B 686.1–762.1 µm, w_K 15.30–16.76 µm, τ 227.1–373.3 fs
 
 ════ Extra credit (d2 = 5.0, d1 = 5.25 cm) ════
-R13. Joint steady state (Optim/Nelder–Mead): w_K = 54.760 µm, w_B = 232.51 µm, τ = 4134.06 fs
-     Kerr lens f = 4574 cm, time lens Φ̈ = 3.013e-11 fs⁻², residual 6.6e-09
-R14. Coupled cycling, 3000 round trips from the cold-cavity beam and an unchirped 230 fs pulse:
-     w_B 230.5–233.9 µm, w_K 54.44–55.23 µm, τ 230.0–1.083e+05 fs
-     τ first exceeds 10× its start (2300 fs) at round trip 63
+Joint steady state (Optim/Nelder–Mead): w_K = 54.768 µm, w_B = 232.48 µm, τ = 3299.48 fs
+Kerr lens f = 2914 cm, time lens Φ̈ = 7.425e-11 fs⁻², residual 2.5e-09
+Coupled cycling, 3000 round trips from the cold-cavity beam and an unchirped 230 fs pulse:
+  w_B 230.0–234.3 µm, w_K 54.34–55.35 µm, τ 230.0–1.067e+05 fs
+  τ first exceeds 10× its start (2300 fs) at round trip 64
 
-Figure: /Users/fernandodelgado/Documents/university /fall 2026/laser physics /Laser_physics_project/figures/part3_coupled_cycle.png
+Figure: figures/part3_coupled_cycle.png
